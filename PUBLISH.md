@@ -10,7 +10,10 @@ Sources, read 2026-11-22: [docs.comfy.org/registry/publishing](https://docs.comf
   ```bash
   TRUSAPIEN_TEST_API_URL=https://<real address> TRUSAPIEN_TEST_API_KEY=<key> pytest tests/test_live.py
   ```
+  The key comes from the Store page, https://store.trusapien.com/en/creative-validation-api: buy the cheapest plan for the maintainers' test. (Against the stub, use the stub key, `stub-key`.)
+
   Then, in a ComfyUI started with `TRUSAPIEN_API_KEY` set (and `TRUSAPIEN_API_URL` too, until step 5 is done), open `trusapien_example_workflow.json` and queue it. A heat map should appear. Queue it again: the service should show no second analysis.
+- [ ] The Store page https://store.trusapien.com/en/creative-validation-api is live and purchases are open (open it in a browser and check). The README sends users there for their key.
 - [ ] `DEFAULT_API_URL` in `trusapien_client.py` is the real public HTTPS address (step 5).
 - [ ] The node id, `name = "trusapien-creative-validation"` in `pyproject.toml`, is the one you want. It appears in registry URLs and in `comfy node install <id>`, and the publishing page calls it "immutable after creation".
 - [ ] `PublisherId` and `Icon` are filled in (steps 1–2), and `REGISTRY_ACCESS_TOKEN` is a repository secret (steps 3–4).
@@ -106,7 +109,7 @@ The docs' example workflow publishes on every push to `main` that changes `pypro
   - The startup log lists the pack with no `IMPORT FAILED`.
   - `curl http://127.0.0.1:8188/object_info/TrusapienValidationNode` lists the inputs and the nine `heatmap` choices.
   - The installed folder under `custom_nodes/` has no `tests/` or `tools/`.
-- [ ] The installed copy runs. From a checkout of this repository, start the stub (`python tools/stub_service.py --port 8765`), launch the clean ComfyUI with `TRUSAPIEN_API_URL=http://127.0.0.1:8765 TRUSAPIEN_API_KEY=stub-key`, and run `python tools/run_in_comfyui.py --comfy http://127.0.0.1:8188 --stub http://127.0.0.1:8765 --example`. It should report 2/2.
+- [ ] The installed copy runs. From a checkout of this repository, start the stub (`python tools/stub_service.py --port 8765`), launch the clean ComfyUI with `TRUSAPIEN_API_URL=http://127.0.0.1:8765 TRUSAPIEN_API_KEY=stub-key` (the stub takes any key; a real key from the Store page is for the real service), and run `python tools/run_in_comfyui.py --comfy http://127.0.0.1:8188 --stub http://127.0.0.1:8765 --example`. It should report 2/2.
 - [ ] ComfyUI Manager finds `ComfyUI-Trusapien` when you search for it.
 
 ## If the workflow fails
