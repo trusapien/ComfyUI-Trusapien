@@ -67,7 +67,8 @@ Trusapien Creative Validation API and holds no logic of its own beyond that.
   `__init__.py` as a package and its relative import fails.
 - `pyproject.toml`: Comfy Registry metadata (field names from
   docs.comfy.org/registry/specifications). Node id `comfyui-trusapien`,
-  permanent once published; it, `PublisherId` and `Icon` are TODO(Kaan).
+  the id of the placeholder already listed, so a release replaces it; `PublisherId`
+  `trusapien`; `Icon` is `assets/icon.png` from main (400 x 400, white square).
   `requirements.txt` lists exactly `[project].dependencies` (never torch: ComfyUI
   provides it). `.comfyignore` keeps `tests/`, `tools/`, `.github/` out of the
   registry archive (`comfy node pack` shows what ships).

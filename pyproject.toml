@@ -23,10 +23,9 @@ Documentation = "https://github.com/trusapien/ComfyUI-Trusapien#readme"
 Issues = "https://github.com/trusapien/ComfyUI-Trusapien/issues"
 
 [tool.comfy]
-PublisherId = "trusapien" # TODO(Kaan): must equal the publisher id created on registry.comfy.org
+PublisherId = "trusapien" # the publisher on registry.comfy.org (@trusapien)
 DisplayName = "ComfyUI-Trusapien"
-# TODO(Kaan): Icon = "<public https URL of the icon>"
-#   SVG, PNG, JPG or GIF; square, at most 400x400 px per the specification page
-#   (the `comfy node init` template on the publishing page says 800x400).
+# Square, 400 x 400 PNG (assets/icon.png), served from main.
+Icon = "https://raw.githubusercontent.com/trusapien/ComfyUI-Trusapien/main/assets/icon.png"
 # requires-comfyui is left out: only ComfyUI 0.46.0 has been run, and the node uses no
 # version-specific ComfyUI API.
