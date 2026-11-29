@@ -178,6 +178,8 @@ export TRUSAPIEN_API_URL=http://127.0.0.1:8765
 
 Each image you run is uploaded to the Trusapien API, and Trusapien passes it to a third-party provider that performs the analysis. Results are kept for 30 days. Do not send images you are not allowed to share with a processor.
 
+Trusapien is certified to ISO/IEC 27001 (information security) and ISO/IEC 27701 (privacy information management).
+
 ## Not supported yet
 
 - Video input. The node takes still images (`IMAGE`) only.
