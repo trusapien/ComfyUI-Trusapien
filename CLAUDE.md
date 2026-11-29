@@ -88,7 +88,8 @@ Trusapien Creative Validation API and holds no logic of its own beyond that.
   string when nothing was analysed: the workflow would look as if it had run.
 - **The README describes what the node does today.** No inputs, outputs,
   certifications or hosting claims that are not true of this code and the
-  service behind it.
+  service behind it. Trusapien's ISO/IEC 27001 and 27701 certification may be
+  stated (Kaan, 2026-11-26); where it is hosted may not.
 - The key is read from `TRUSAPIEN_API_KEY` when the widget is empty; a typed key
   ends up in workflow files and image metadata, and the README says so.
 
