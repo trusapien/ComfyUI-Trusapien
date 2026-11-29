@@ -31,10 +31,20 @@ Trusapien Creative Validation API and holds no logic of its own beyond that.
   three error sentences built from split literals were compared by hand.
   `PUBLISH.md` added: Kaan's registry release steps, checked against the
   registry docs and publish-node-action on that date.
-- **Never run against the production API, nor against the real service with its
-  analysis vendor.** No GPU, no browser UI.
+- 2026-11-29: **first run against the real service** at `DEFAULT_API_URL`
+  (`https://creative-api.trusapien.com`, service v0.4.0), in ComfyUI Desktop on
+  macOS (ComfyUI 0.46.4, frontend 1.59.6, Python 3.13, MPS) with the browser UI,
+  installed by hand from `main` (`796d2ce`). The example workflow with one image
+  (376 x 531): the Attention map came back at the input size; queueing the same
+  image again was no new analysis (`/v1/usage` counted 1); with the key switched
+  off at the service the prompt stopped with `[Trusapien] The Trusapien API key
+  was not recognised.` The key was typed into `api_key` for this run, not taken
+  from `TRUSAPIEN_API_KEY` (whether Desktop passes the environment to its server
+  is unchecked). No GPU, no ComfyUI Manager or registry install, no Windows build.
+- Registry still lists the old placeholder v0.1.0 (`comfyui-trusapien`): a
+  Manager install gets that one, with one output and no request to the service.
 - `DEFAULT_API_URL` is `https://creative-api.trusapien.com`, the service's public address since
-  2026-11-22. The node has not been run against it yet.
+  2026-11-22.
 
 ## Layout
 - `trusapien_client.py`: the HTTP client. No ComfyUI, no torch. Upload, poll,
@@ -160,10 +170,10 @@ MAP`, `--missing-file MAP` (listed, 404), `--corrupt MAP` (listed, not an image)
 `--reject-all`, or `POST /_stub/mode` at runtime; `GET /_stub/stats`
 counts analyses (distinct keys).
 
-**Not done:** never against the production API or the real service (so not the
-real ~20 s analysis time, real objectives/benchmarks, or real error bodies); no
+**Not done here** (the real service was tried later, see Status, 2026-11-29: an
+image, a rerun and a refused key; not objectives/benchmarks); no
 GPU (the `.detach().cpu().float()` path is exercised on CPU tensors and a fake
-in the unit tests only); no browser UI, no ComfyUI Manager or registry install,
+in the unit tests only); no ComfyUI Manager or registry install,
 no Windows portable build; `trusapien_example_workflow.json` was never opened in
 the browser: `--example` converts it to an API prompt by hand (same nodes, links
 and widget values), so how the frontend draws it (node sizes, the Note) is
