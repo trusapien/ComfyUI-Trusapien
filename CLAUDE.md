@@ -66,7 +66,7 @@ Trusapien Creative Validation API and holds no logic of its own beyond that.
   root inside `tests/`; with it at the repository root pytest imports the root
   `__init__.py` as a package and its relative import fails.
 - `pyproject.toml`: Comfy Registry metadata (field names from
-  docs.comfy.org/registry/specifications). Node id `trusapien-creative-validation`,
+  docs.comfy.org/registry/specifications). Node id `comfyui-trusapien`,
   permanent once published; it, `PublisherId` and `Icon` are TODO(Kaan).
   `requirements.txt` lists exactly `[project].dependencies` (never torch: ComfyUI
   provides it). `.comfyignore` keeps `tests/`, `tools/`, `.github/` out of the

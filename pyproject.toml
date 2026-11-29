@@ -2,9 +2,10 @@
 # and docs.comfy.org/registry/publishing (read 2026-11-22).
 
 [project]
-# The registry node id: users install with `comfy node install <name>`.
-# TODO(Kaan): confirm before the first publish; the registry does not allow changing it afterwards.
-name = "trusapien-creative-validation"
+# The registry node id: users install with `comfy node install <name>`. It is the id the
+# placeholder v0.1.0 was published under (2026-09-10), so a release replaces that listing
+# and ComfyUI Manager offers it as an update. The registry does not allow changing it.
+name = "comfyui-trusapien"
 # Keep equal to USER_AGENT in trusapien_client.py (tests/test_packaging.py checks it).
 version = "0.2.0"
 description = "Creative validation for ad images inside ComfyUI: attention heat maps and predicted-attention metrics from the Trusapien API."

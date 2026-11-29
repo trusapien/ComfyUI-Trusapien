@@ -12,7 +12,7 @@ Sources, read 2026-11-22: [docs.comfy.org/registry/publishing](https://docs.comf
   ```
   Then, in a ComfyUI started with `TRUSAPIEN_API_KEY` set (and `TRUSAPIEN_API_URL` too, until step 5 is done), open `trusapien_example_workflow.json` and queue it. A heat map should appear. Queue it again: the service should show no second analysis.
 - [ ] `DEFAULT_API_URL` in `trusapien_client.py` is the real public HTTPS address (step 5).
-- [ ] The node id, `name = "trusapien-creative-validation"` in `pyproject.toml`, is the one you want. It appears in registry URLs and in `comfy node install <id>`, and the publishing page calls it "immutable after creation".
+- [x] The node id, `name = "comfyui-trusapien"` in `pyproject.toml`, is the id the placeholder v0.1.0 was published under (registry.comfy.org/publishers/trusapien/nodes/comfyui-trusapien, 2026-09-10). Publishing under it replaces that listing; another id would leave the placeholder listed beside the real node. It appears in registry URLs and in `comfy node install <id>`, and cannot be changed.
 - [ ] `PublisherId` and `Icon` are filled in (steps 1–2), and `REGISTRY_ACCESS_TOKEN` is a repository secret (steps 3–4).
 - [ ] The GitHub repository is public, and the URLs under `[project.urls]` in `pyproject.toml` open.
 - [ ] The archive holds only the node. Run `comfy node pack` and check that `tests/`, `tools/` and `.github/` are not in it (`.comfyignore` excludes them).
@@ -94,12 +94,12 @@ The docs' example workflow publishes on every push to `main` that changes `pypro
 ## 8. Verify
 
 - [ ] The Actions run is green, and the publish step's log says the version was published, with a link.
-- [ ] `https://registry.comfy.org/<PublisherId>/trusapien-creative-validation` shows the new version, the description and the icon.
+- [ ] `https://registry.comfy.org/<PublisherId>/comfyui-trusapien` shows the new version, the description and the icon.
 - [ ] A clean install works. Use a new, empty directory and a fresh Python 3.10+ virtual environment:
   ```bash
   pip install comfy-cli
   comfy install                 # choose the CPU option if there is no GPU
-  comfy node install trusapien-creative-validation
+  comfy node install comfyui-trusapien
   comfy launch
   ```
   (`comfy install --help` and `comfy launch --help` show the flags for a workspace directory and for `--cpu`.)

@@ -44,7 +44,7 @@ Results are kept for 30 days. After that, the same image is a new analysis.
 **comfy-cli:** once the pack is published on the Comfy Registry:
 
 ```bash
-comfy node install trusapien-creative-validation
+comfy node install comfyui-trusapien
 ```
 
 **By hand:**
