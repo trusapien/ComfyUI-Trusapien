@@ -2,7 +2,7 @@
 
 A ComfyUI node that sends an image to the [Trusapien](https://trusapien.com) Creative Validation API and brings back a predicted-attention heat map and the analysis metrics, so an ad creative can be checked inside the workflow that made it.
 
-You need a Trusapien API key (see [Your API key](#your-api-key)). Every image the node sends is one paid analysis (see [Cost](#cost)).
+You need a Trusapien API key, which you buy on the Trusapien Agent Store (see [Your API key](#your-api-key)). Every image the node sends is one paid analysis, one plan credit (see [Cost](#cost)).
 
 ```text
 [ Sampler / Load Image ] ──► [ Trusapien Creative Validation ] ──┬──► heatmap  (IMAGE)
@@ -20,6 +20,17 @@ You need a Trusapien API key (see [Your API key](#your-api-key)). Every image th
 ## Cost
 
 - **Every image is one paid analysis.** A batch of N images is N analyses.
+- Analyses are billed by the credits of your plan, not per call: an image analysis is **1 credit**, a video analysis 2 credits. The node sends images only, so each image it sends is 1 credit.
+- Plans (monthly, bought in the Store):
+
+  | Plan | Credits a month | Which is |
+  | --- | --- | --- |
+  | Starter | 10 | 6 images + 2 videos |
+  | Growth | 15 | 9 images + 3 videos |
+  | Scale | 20 | 12 images + 4 videos |
+
+  At the time of writing the prices are EUR 55, 75 and 95 a month; the [Store page](https://store.trusapien.com/en/creative-validation-api) is the source. The Store page also shows the credits you have used and have left this period.
+- A rerun that is not a new analysis (see the table below) costs no credit.
 - A batch holds at most **8** images. A larger batch is refused before anything is sent.
 
 ### Running the same image again
@@ -65,9 +76,11 @@ Restart ComfyUI. The node is under **Trusapien → Trusapien Creative Validation
 
 ## Your API key
 
-There is no self-serve sign-up. Request a key from Trusapien at [trusapien.com](https://trusapien.com) and mention ComfyUI.
+Buy a plan on the Trusapien Agent Store: [store.trusapien.com/en/creative-validation-api](https://store.trusapien.com/en/creative-validation-api). The plans are Starter, Growth and Scale, billed monthly and paid in the Store. There is no free plan and no trial.
 
-Give it to the node through the environment variable `TRUSAPIEN_API_KEY`, set before ComfyUI starts, and leave the node's `api_key` field empty:
+After payment the Store shows your key **once**, with a copy button. It cannot be shown again. If you lose it, open your account page in the Store, go to API keys and choose **Rotate key**: you get a new key and the old one stops working.
+
+Give the key to the node through the environment variable `TRUSAPIEN_API_KEY`, set before ComfyUI starts, and leave the node's `api_key` field empty:
 
 ```bash
 export TRUSAPIEN_API_KEY=your-key
@@ -151,7 +164,7 @@ Every error stops the prompt and starts with `[Trusapien]`.
 | Message | What to do |
 | --- | --- |
 | `No Trusapien API key. Set the TRUSAPIEN_API_KEY environment variable ...` | Set `TRUSAPIEN_API_KEY` and restart ComfyUI, or fill `api_key`. |
-| `The Trusapien API key was not recognised.` | Check the key; ask for a new one if it was replaced. |
+| `The Trusapien API key was not recognised.` | Check the key. If it was rotated in the Store, the old one no longer works; use the new one. |
 | `The image was not accepted: ...` | The reason follows (format or size). |
 | `N images in one batch. Each image is one paid analysis; send at most 8 at a time.` | Split the batch. Nothing was sent. |
 | `The image has shape [...]; expected height x width x 1 to 4 channels.` | The node feeding `image` gives frames that are not height × width × channels; check what is connected. |

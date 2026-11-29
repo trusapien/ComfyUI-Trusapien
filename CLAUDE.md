@@ -41,6 +41,7 @@ Trusapien Creative Validation API and holds no logic of its own beyond that.
   was not recognised.` The key was typed into `api_key` for this run, not taken
   from `TRUSAPIEN_API_KEY` (whether Desktop passes the environment to its server
   is unchecked). No GPU, no ComfyUI Manager or registry install, no Windows build.
+- 2026-11-29 (docs): README and PUBLISH.md point to the Trusapien Agent Store page for keys and say analyses are billed by plan credits (image 1, video 2).
 - Registry still lists the old placeholder v0.1.0 (`comfyui-trusapien`): a
   Manager install gets that one, with one output and no request to the service.
 - `DEFAULT_API_URL` is `https://creative-api.trusapien.com`, the service's public address since
